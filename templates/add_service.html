@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Add your service</h1>
+<form method="post" class="stack-form">
+  <label>Name<input name="name" required value="{{ form.get('name','') }}" /></label>
+  <label>Service type
+    <select name="service_type" required>
+      <option value="">Select</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {% if form.get('service_type') == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Location<input name="location" required value="{{ form.get('location','') }}" /></label>
+  <label>Phone<input name="phone" required value="{{ form.get('phone','') }}" /></label>
+  <label>WhatsApp<input name="whatsapp" value="{{ form.get('whatsapp','') }}" /></label>
+  <label>Profile Photo URL<input name="photo_url" value="{{ form.get('photo_url','') }}" /></label>
+  <label>Description<textarea name="description">{{ form.get('description','') }}</textarea></label>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}
