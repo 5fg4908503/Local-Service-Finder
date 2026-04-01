@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Manage provider approvals and remove spam listings.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th><th>Service</th><th>Location</th><th>Status</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in providers %}
+    <tr>
+      <td>{{ p['name'] }}</td>
+      <td>{{ p['service_type'] }}</td>
+      <td>{{ p['location'] }}</td>
+      <td>{{ 'Approved' if p['is_approved'] else 'Pending' }}</td>
+      <td>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="key" value="{{ key }}" />
+          <input type="hidden" name="provider_id" value="{{ p['id'] }}" />
+          <button name="action" value="approve" type="submit">Approve</button>
+          <button name="action" value="delete" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="profile">
+  <img src="{{ provider['photo_url'] or 'https://placehold.co/500x300?text=Provider+Photo' }}" alt="{{ provider['name'] }}" />
+  <h1>{{ provider['name'] }}</h1>
+  <p><strong>{{ provider['service_type'] }}</strong> · {{ provider['location'] }}</p>
+  <p>{{ provider['description'] }}</p>
+  <p>Rating: {{ '%.1f'|format(provider['rating']) }} ⭐</p>
+  <p><a href="tel:{{ provider['phone'] }}">Call {{ provider['phone'] }}</a></p>
+  {% if provider['whatsapp'] %}
+    <p><a href="https://wa.me/{{ provider['whatsapp']|replace('+','') }}" target="_blank">Chat on WhatsApp</a></p>
+  {% endif %}
+</article>
+{% endblock %}
